@@ -18,7 +18,7 @@ caddy hash-password -p plain-text-password The Authorization header value Basic 
 Post to https://rpc.yourdomain.xyz Body:
 { &#34;version&#34;: &#34;2.0&#34;, &#34;id&#34;: 8337029974246184036, &#34;method&#34;: &#34;getblockcount&#34;, &#34;params&#34;: [] } Start caddy start caddy adapt caddy stop ~/go/bin/lbcd --rpcuser=user --rpcpass=password --notls ## shutdown kill -9 lbcd-pid"><meta name=twitter:site content="@https://twitter.com/kaichaosun"></head><body><nav class=main-nav><a href=/><span class=arrow>←</span>Home</a>
 <a href=/products/ class=nav-highlight>Products<span class=nav-badge>New</span></a>
-<a href=/favorite-apps/>Tools</a>
+<a href=/open-source/>Open Source</a>
 <a href=/about/>About</a>
 <a class=cta href=#email-subscribe>Subscribe</a></nav><section id=wrapper><article class=post><header><h1>Setup Multi-User Environment for lbcd</h1><h2 class=subtitle></h2><h2 class=headline>February 29, 2024<br><a href=https://kaichaosun.github.io/tags/bitcoin>bitcoin</a>
 <a href=https://kaichaosun.github.io/tags/blockchain>blockchain</a></h2></header><aside><nav id=TableOfContents><ul><li><a href=#prerequisites>Prerequisites</a></li><li><a href=#configuration>Configuration</a></li><li><a href=#start>Start</a></li></ul></nav></aside><section id=post-body><h2 id=prerequisites>Prerequisites</h2><p>Install <a href=https://caddyserver.com/docs/install>Caddy</a></p><p>Install <a href=https://github.com/lbryio/lbcd>lbcd</a></p><h2 id=configuration>Configuration</h2><p>For Caddyfile</p><div class=highlight><pre style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-shell data-lang=shell>rpc.yourdomain.xyz <span style=color:#f92672>{</span>
