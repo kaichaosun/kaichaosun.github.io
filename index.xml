@@ -1,4 +1,43 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Whisperd</title><link>https://kaichaosun.github.io/index.xml</link><description>Recent content on Whisperd</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 13 Jan 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://kaichaosun.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Tauri App Signing &amp; Release Guide</title><link>https://kaichaosun.github.io/post/sign-macos-app/</link><pubDate>Tue, 13 Jan 2026 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/sign-macos-app/</guid><description>This guide covers how to sign and release your Kanban app for macOS, Windows, and Linux.
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Whisperd</title><link>https://kaichaosun.github.io/index.xml</link><description>Recent content on Whisperd</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://kaichaosun.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>Blockchain is Dead</title><link>https://kaichaosun.github.io/post/blockchain_is_dead/</link><pubDate>Sun, 15 Nov 2026 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/blockchain_is_dead/</guid><description>2022 年，我写过一篇《如何理解去中心》，试图讨论我们为什么需要一个去中心的世界。
+过去了 4 年多，有了一些新的经验和体会，今天想从另一个角度再聊聊这个话题。
+Blockchain is Dead。 我说的不是区块链技术消失了，而是它曾经承载的那场社会革命，似乎已经结束了。
+我们曾经相信，区块链可以创造一个更自由、更平等的世界。没有中心化的权力机构，没有不透明的规则，每个人都可以参与、创造，并从中获得价值。
+但现实并没有按照白皮书描绘的方向发展。
+比特币没能像中本聪设想的那样，成为日常货币。其它数字货币离自己的白皮书更是十万八千里。更不用说那些 meme coin，连白纸都没有，就一张图。
+比特币的财富越来越集中，少数机构和巨鲸持有大量筹码。大量代币没有创造新的世界，只是在不断寻找下一批买家。曾经充满理想主义的社区，逐渐变成了围绕价格、融资和流动性运转的投机游戏。
+我们试图逃离旧世界的权力结构，最后却在新世界里复制了它。
+区块链当然还有价值，它让那些原本无法接触全球金融体系的人有了新的选择。当本国法币不断贬值，甚至失去信用时，他们可以选择持有数字货币或者稳定币，而不必完全依赖本国货币。同时，跨境交易也变得更加便捷，尤其是随着稳定币的普及。
+但它没有实现我们当初期待的那个世界。
+我们真正想要的到底是什么？ 我想，我们想要的从来不只是加密货币。
+我们不希望自己的财产、数据和表达权完全掌握在别人手里。我们希望能够自由创造，自由连接，自由地组织社区。我们希望规则透明，软件开放，自己的数字生活真正属于自己。
+这些需求并没有消失，只是区块链没有给出足够好的答案。
+回头看，我们可能过于关注如何去中心化金融、资产和交易，却忽略了一个更基础的问题：
+谁有能力创造这个世界里的工具、服务和规则？
+真正的去中心，不应该只是把权力从一个中心转移到多个中心，也不应该只是让更多人拥有某种数字资产，而是应该让每个人都拥有创造和组织的能力！
+数字世界提供了另一种可能
+现实世界的资源是有限的。土地、能源、财富和权力，总是围绕有限的资源展开争夺。
+但数字世界不太一样。
+数字世界的复制和扩展成本极低。我们可以创造无数个软件、社区和虚拟空间，让不同的人按照自己的想法建立规则、组织关系、创造价值。
+一个人可以建立自己的软件和服务，一个社区可以建立自己的规则，一款软件也可以被分叉成不同的版本，满足不同人群的需求。
+不需要所有人达成共识，也不需要等待某个中心做出决定。
+人们可以自由选择、自由组合，也可以随时离开。
+这是一种不同于传统权力结构的组织方式。
+我们不必所有人生活在同一个系统里，也不必使用同一套规则。不同的人可以建立不同的数字世界，并根据自己的需要自由连接。
+去中心化的意义，不只是让权力不再集中，更是让创造不再依赖中心。
+我更期待的是这样一个数字世界：
+像 iPhone 一样容易使用，但完全开放的硬件。 像比特币一样自由的数字货币，但是真正进入日常生活，而不是只被囤积。 Local-first 软件，数据留在自己拥有的设备上。 Federated network，让不同的人和社区自由连接。 每个人都能用 AI 编写软件，并直接发布和使用。 这些技术不需要组成一个宏大的协议，也不需要发行一个 Token。它们可以独立发展，也可以自由组合。
+AI 的出现尤其重要。过去，创造一个软件需要专业知识、团队和资金。现在，创造软件的门槛正在快速降低。很快，每个人都会拥有自己的工具、服务，甚至自己的数字世界。
+这意味着，创造的能力不再集中在少数科技公司、开发者和大型组织手里。
+当每个人都能创造自己的工具，也能建立自己的社区，数字世界就不再只是少数平台提供的产品，而会变成所有人共同创造的无限空间。
+这可能比再创造一条区块链，更接近我们当初想要的东西。
+去中心的理想，从未改变 但是，Blockchain is Dead。
+它没有消失，只是从一场关于自由世界的革命，逐渐变成了一种金融基础设施。
+我们依然需要金融自由、数据自主、隐私保护和自由连接。只是实现这些目标的道路，可能不再以区块链为中心。
+过去，我们讨论去中心，更多是在思考如何把权力从中心分散出去。
+而我现在更关心的是，如何让每个人都拥有创造、组织和建立新世界的能力。
+真正值得期待的，不是下一条区块链，而是每个人都能自由地创造数字空间。
+比起追问区块链是否已经死去，我们更应该思考**：**
+在巨头主导的世界里，我们如何创造新的世界，并且保持独立与自由？</description></item><item><title>Tauri App Signing &amp; Release Guide</title><link>https://kaichaosun.github.io/post/sign-macos-app/</link><pubDate>Tue, 13 Jan 2026 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/sign-macos-app/</guid><description>This guide covers how to sign and release your Kanban app for macOS, Windows, and Linux.
 Quick Start Set up signing certificates (see platform-specific sections below) Add secrets to GitHub repository Push a version tag: git tag v1.0.0 &amp;amp;&amp;amp; git push origin v1.0.0 The GitHub Action will build, sign, and create a draft release macOS Code Signing &amp;amp; Notarization Prerequisites Apple Developer Account ($99/year) Mac computer with Xcode installed Step 1: Create a Developer ID Certificate On your Mac, open Keychain Access</description></item><item><title>Setup Multi-User Environment for lbcd</title><link>https://kaichaosun.github.io/post/lbcd_multi_user/</link><pubDate>Thu, 29 Feb 2024 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/lbcd_multi_user/</guid><description>Prerequisites Install Caddy
 Install lbcd
 Configuration For Caddyfile
