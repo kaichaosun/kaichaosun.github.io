@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M 20 16 C 15.5 16 14.5 18 14.5 22 L 14.5 27.5 C 14.5 30 13 31.5 10.5 32 C 13 32.5 14.5 34 14.5 36.5 L 14.5 42 C 14.5 46 15.5 48 20 48"
+        fill="none" stroke="#f8fafc" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44 16 C 48.5 16 49.5 18 49.5 22 L 49.5 27.5 C 49.5 30 51 31.5 53.5 32 C 51 32.5 49.5 34 49.5 36.5 L 49.5 42 C 49.5 46 48.5 48 44 48"
+        fill="none" stroke="#f8fafc" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 35 13 L 22 33.5 L 31 33.5 L 28.8 51 L 42 29.5 L 33 29.5 Z"
+        fill="url(#bolt)"/>
+</svg>
