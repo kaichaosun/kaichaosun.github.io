@@ -1,3 +1,8 @@
+html[lang|="zh"] body,
+html[lang|="zh"] .profile h2 {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 html,
 body {
   height: 100%;
@@ -17,21 +22,28 @@ nav.main-nav {
   width: 100%;
 }
 
+/* Give card-grid pages (Products, Open Source) enough room for 3 cards per row
+   while keeping blog posts at the comfortable 800px reading width. */
+#wrapper:has(.cards-grid) {
+  max-width: 1060px;
+}
+
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
-/* Products page: single column on mobile, exactly 2 per row on wider screens */
-.products-grid {
-  grid-template-columns: 1fr;
+@media (min-width: 600px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media (min-width: 600px) {
-  .products-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (min-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -81,7 +93,8 @@ nav.main-nav {
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
 }
 
 .app-card:hover {
@@ -133,6 +146,45 @@ nav.main-nav {
   row-gap: 8px; /* keeps wrapped rows from colliding on small screens */
 }
 
+/* Subtle segmented language switcher */
+nav.main-nav .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 12px;
+  padding: 2px;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  gap: 2px;
+}
+
+nav.main-nav .lang-switch .lang-switch-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  font-size: 13px;
+  line-height: 1.2;
+  border-radius: 4px;
+  color: #666;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+nav.main-nav .lang-switch a.lang-switch-item:hover {
+  color: #222;
+  background: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+nav.main-nav .lang-switch .lang-switch-item.is-active {
+  background: #fff;
+  color: #222;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  cursor: default;
+}
+
 /* Hover effect for the plain nav links */
 nav.main-nav a {
   transition:
@@ -179,5 +231,9 @@ nav.main-nav a.cta:hover {
 
   nav.main-nav a.cta {
     margin-left: 4px;
+  }
+
+  nav.main-nav .lang-switch {
+    margin-left: 6px;
   }
 }

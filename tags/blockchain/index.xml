@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blockchain on Whisperd</title><link>https://kaichaosun.github.io/tags/blockchain/index.xml</link><description>Recent content in Blockchain on Whisperd</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 29 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://kaichaosun.github.io/tags/blockchain/index.xml" rel="self" type="application/rss+xml"/><item><title>Setup Multi-User Environment for lbcd</title><link>https://kaichaosun.github.io/post/lbcd_multi_user/</link><pubDate>Thu, 29 Feb 2024 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/lbcd_multi_user/</guid><description>Prerequisites Install Caddy
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Blockchain on Whisperd</title><link>https://kaichaosun.github.io/tags/blockchain/index.xml</link><description>Recent content in Blockchain on Whisperd</description><generator>Hugo</generator><language>en-us</language><lastBuildDate>Thu, 29 Feb 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://kaichaosun.github.io/tags/blockchain/index.xml" rel="self" type="application/rss+xml"/><item><title>Setup Multi-User Environment for lbcd</title><link>https://kaichaosun.github.io/post/lbcd_multi_user/</link><pubDate>Thu, 29 Feb 2024 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/lbcd_multi_user/</guid><description>Prerequisites Install Caddy
 Install lbcd
 Configuration For Caddyfile
 rpc.yourdomain.xyz { basicauth * { user1 hashed-password1 user2 hashed-password2 } reverse_proxy :9245 { header_up Authorization &amp;#34;Basic abcdefg&amp;#34; } } Hashed password is generated with
@@ -25,13 +25,21 @@ NAT穿透，解决NAT后面的内部IP无法访问的难题；
 复杂多变的网络拓扑和膨胀的应用状态导致了点对点应用的开发、推广和普及都极为困难，出现一个高度模块化的点对点通信开发框架也就不足为奇，也就是接下来我们要介绍的libp2p。
 Libp2p 介绍 Libp2p是一个开发点对点应用的框架，它最早源于去中心的文件共享服务IPFS，把网络通信相关的内容抽离并重新设计，形成了现在的libp2p，目前比较成熟的几个语言版本包括js-libp2p、go-libp2p、rust-libp2p，并且定义了一套参考规范，不同语言的实现版本只要符合这一规范，就可以实现互通信。
 Libp2p提供的核心功能包括，
-在节点之间建立安全可复用的网络连接； 可验证的节点身份和可连接的地址。 安全可复用的连接 Libp2p支持的底层（传输层）协议包括TCP/IP、UDP、WebSocket、QUIC等，不同语言版本的实现完成度不尽相同。连接的安全性是通过对传输内容进行加密来保证的，节点的身份也会进行相应的验证。</description></item><item><title>使用 Substrate 部署公开测试网络</title><link>https://kaichaosun.github.io/post/substrate_launch_public_testnet/</link><pubDate>Fri, 17 Jul 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/substrate_launch_public_testnet/</guid><description>通过本文，你会了解到：
+在节点之间建立安全可复用的网络连接； 可验证的节点身份和可连接的地址。 安全可复用的连接 Libp2p支持的底层（传输层）协议包括TCP/IP、UDP、WebSocket、QUIC等，不同语言版本的实现完成度不尽相同。连接的安全性是通过对传输内容进行加密来保证的，节点的身份也会进行相应的验证。
+为了提升连接的利用率以及应对复杂的网络场景如各种形式的防火墙和NAT，对建立的底层连接进行多路复用十分有必要，stream就是可实现复用的一种上层连接形式，它可以是双向的，也可以是单向的。
+QUIC协议有内置的安全和复用组件，对于没有此类功能的协议，使用libp2p可以对原始连接进行upgrade，添加所需的安全和可复用的套件，安全套件有secio、Noise，可复用套件有yamux和mplex。
+Upgrade协议的流程如下图：
+在stream里可以传输各种各样的libp2p内置或用户自定义的应用层协议，这些协议定义了节点间交换信息的方式和内容，比如:
+ping，用来定时检查节点是否在线； identity，用于节点间交换信息如节点的public key和网络中的地址； kad-dht，基于Kademlia算法的分布哈希表，用于节点间路由； &amp;hellip;&amp;hellip; 以identity协议为例，它的协议id（具有路径格式的字符串）为/ipfs/id/1.0.0，消息的表示和序列化使用的是protocol buffer，
+message Identify { optional string protocolVersion = 5; optional string agentVersion = 6; optional bytes publicKey = 1; repeated bytes listenAddrs = 2; optional bytes observedAddr = 4; repeated string protocols = 3; } 节点身份 节点启动时需要提供一个private key（也可以随机生成），主要用于</description></item><item><title>使用 Substrate 部署公开测试网络</title><link>https://kaichaosun.github.io/post/substrate_launch_public_testnet/</link><pubDate>Fri, 17 Jul 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/substrate_launch_public_testnet/</guid><description>通过本文，你会了解到：
 如何修改node template，使它能够提供完整的权益证明（Proof of Stake, PoS）功能； Chain Specification的内容，以及如何生成它； 配置和启动公开测试网络等。 添加 PoS 功能 Substrate node template 是一个快速开发Substrate应用链的节点程序，它内置的是权威证明（Proof of Authority, PoA）共识算法，出块算法是 Aura，也就是出块的节点和顺序是固定不变的。一个线上的公开区块链应用，需要实现一定程度的去中心化，并且通过随机出块来保证安全性，Substrate内置的权益证明（PoS）共识算法就是为了满足此类的需求。
 使用 Substrate 添加 PoS 共识算法，通常有两种方法，
 使用 Substrate node 节点程序，它内置了几乎所有 Substrate 的功能模块，包括由 Babe 和 GRANDPA 组成的 PoS 共识算法； 在 node template 节点程序的基础上，修改或添加所需的功能模块，包括修改出块算法为 BABE，添加用户权益质押（staking）的功能，及治理（governance）相关功能（非必须）等。 也可以使用 substrate-stencil，具体方法参考readme文档。 这里我们以第二种即修改 node template 为例，介绍一下具体的流程，这么做的好处是，通过一步步添加新的功能，熟悉各个模块的作用以及它们之间的关系。
 切换 Babe Babe 是Substrate内置的默认出块算法，它的特点是：
 出块节点由当前的验证人集合随机产生； 同时存在次级出块节点，如果当前槽（Slot）没有满足要求的随机区块产生，由次级出块节点生产一个区块； 如果长时间不出块比如所有的验证人离线，会导致网络瘫痪，不可恢复。 更多关于Substrate的共识算法，参考官方文档 Advanced - Consensus。
-相应的将 Aura 切换为 Babe 的代码修改如下：</description></item><item><title>如何学习区块链技术</title><link>https://kaichaosun.github.io/post/how_to_blockchain/</link><pubDate>Thu, 30 Apr 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/how_to_blockchain/</guid><description>学习区块链技术和任何其它任何技术一样，没有捷径。
+相应的将 Aura 切换为 Babe 的代码修改如下：
+在 runtime/lib.rs 中添加 Babe 模块接口的实现，
+parameter_types! { pub const EpochDuration: u64 = EPOCH_DURATION_IN_SLOTS; pub const ExpectedBlockTime: u64 = MILLISECS_PER_BLOCK; } impl babe::Trait for Runtime { type EpochDuration = EpochDuration; type ExpectedBlockTime = ExpectedBlockTime; type EpochChangeTrigger = babe::SameAuthoritiesForever; } 在 construct_runtime 时引入 Babe 模块，</description></item><item><title>如何学习区块链技术</title><link>https://kaichaosun.github.io/post/how_to_blockchain/</link><pubDate>Thu, 30 Apr 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/how_to_blockchain/</guid><description>学习区块链技术和任何其它任何技术一样，没有捷径。
 我会从两个角度来阐述，
 一个是从我个人的经历出发，让大家了解一个普通的开发者怎么融入到区块链的技术领域中；
 另一个是我自己的学习方法分享。
@@ -56,14 +64,23 @@ Substrate区块链开发框架
 这里我们不去过多地介绍两者的区别，如果感兴趣，可以订阅下面的知乎专栏了解更多的技术内容。
 Substrate区块链开发
 如果你不满足于解决生活中的问题，还想要探索代码背后的奥秘，我想你已经迫不及待地想了解这个区块链应用的底层协议和实现。下载源代码，打开项目的白皮书，比特币白皮书（迄今为止应该是最精简的区块链技术教程），然后就开始和代码硬钢吧。这个时候组成一个兴趣小队，互相交流分享，会事半功倍。别忘了你还可以向官方的技术大牛请教，这些人通常都很乐于讨论技术问题。这个过程可能会花费比较多的时间，如果想深入底层技术，这个过程是跳不过去的。同时还要积极地去找bug、提issue、提PR，将学习结果进一步的展现出来。当你对协议和代码有了一定的理解后，你通常会想做这么几件事：
-用自己最擅长的语言重写这个区块链应用的协议。</description></item><item><title>理解 Merkle Patricia Trie</title><link>https://kaichaosun.github.io/post/trie/</link><pubDate>Tue, 17 Mar 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/trie/</guid><description>[TOC]
+用自己最擅长的语言重写这个区块链应用的协议。
+选择某一个功能模块，长期贡献代码。
+引入新的技术，充实原有的区块链应用，甚至开发一个新的区块链应用。这些技术包括但不局限于：新的共识算法、零知识证明、形式化验证、分片和跨链等等。
+更多我没有触及过的领域&amp;hellip;
+总结 以上仅是我个人的学习经历和方法，不作为标准，也不一定正确，只希望对大家能有一点帮助。
+写在最后，我相信很多人都了解这个领域有很多的噪音，区块链这个词一度也被认为是只有投机者和骗子才会使用。我想说的是，技术解决不了人性的黑暗面，但是我们可以选择以什么样的角度来看待这个世界。
+欢迎订阅公众号：守护进程</description></item><item><title>理解 Merkle Patricia Trie</title><link>https://kaichaosun.github.io/post/trie/</link><pubDate>Tue, 17 Mar 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/trie/</guid><description>[TOC]
 通过本文，你会了解到：
 区块链应用为什么使用Merkle Tree的数据结构； Substrate采用的Patricia Merkle Trie的特点和应用。 Merkle Tree介绍 Merkle Tree是一种数据结构，用来验证计算机之间存储和传输数据的一致性，如果不使用这一数据结构，一致性的验证需要消耗大量的存储和网络资源，如比对计算机之间的所有数据；使用Merkle Tree，只需要比对merkle root（根节点）就可以达到相同的效果。整个过程，简单的描述如下：
 将数据通过哈希之后放置在叶子节点之中； 将相邻两个数据的哈希值组合在一起，得出一个新的哈希值； 依次类推，直到只有一个节点也就是根节点； 在验证另外的计算机拥有和本机相同的数据时，只需验证其提供的根节点和自己的根节点一致即可。 Merke Tree使用了加密哈希算法来快速验证数据一致性，常用的加密哈希算法有SHA-256，SHA-3，Blake2等，它们可以做到，
 相同的输入有相同的输出； 对任意数据可以实现快速计算； 从哈希值无法推断出原信息； 不会碰撞（即不同输入对应相同输出）； 输入即使只有很小的改变，输出也会有极大不同。 在区块链应用Bitcoin网络中，存储的数据为转移Bitcoin的交易，如“Alice发送给Bob 5个比特币”，通过使用Merkle Tree，除了上面提到的验证各个节点之间的数据一致性，还可以用来快速验证一个交易是否属于某个区块。轻节点只需要下载很少的数据就可以验证交易的有效性，例如下图所示，用户要验证交易T(D)在某个区块之中，需要依赖的数据仅仅是HC, HAB, HEFGH, 和 merkle root即HABCDEFGH。
 Merkle Patricia Trie原理 Trie Patria Trie也是一种树形的数据结构，也称为Prefix Tree，Radix Tree，或者简称为Trie，最早来源于英文单词 retrieve，可以发音为try，常用的使用场景包括：
 搜索引擎的自动补全功能； IP路由等。 Trie的特点是，某节点的key是从根节点到该节点的路径，即不同的key有相同前缀时，它们共享前缀所对应的路径。这种数据结构，可用于快速查找前缀相同的数据，内存开销较少。如以下数据及对应的trie表示为：
-key value to 7 tea 3 ted 4 ten 12 A 15 i 11 in 5 inn 9 Substrate使用base-16，即每个节点最多有16个子节点：</description></item><item><title>区块链应用的交易费用设计</title><link>https://kaichaosun.github.io/post/substrate_transaction_weight_and_fees/</link><pubDate>Fri, 21 Feb 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/substrate_transaction_weight_and_fees/</guid><description>[TOC]
+key value to 7 tea 3 ted 4 ten 12 A 15 i 11 in 5 inn 9 Substrate使用base-16，即每个节点最多有16个子节点：
+MPT Merkle Patricia Trie（下面简称MPT），在Trie的基础上，给每个节点计算了一个哈希值，在Substrate中，该值通过对节点内容进行Blake2运算取得，用来索引数据库和计算merkle root。也就是说，MPT用到了两种key的类型。
+一种是Trie路径所对应的key，由runtime模块的存储单元决定。使用Substrate开发的应用链，它所拥有的各个模块的存储单元会通过交易进行修改，成为链上状态（简称为state）。每个存储单元的状态都是通过键值对以trie节点的形式进行索引或者保存的，这里键值对的value是原始数据（如数值、布尔）的SCALE编码结果，并作为MPT节点内容的一部分进行保存；key是模块、存储单元等的哈希组合，且和存储数据类型紧密相关，如：
+单值类型（即Storage Value），它的key是Twox128(module_prefix) ++ Twox128(storage_prefix)； 简单映射类型（即map），可以表示一系列的键值数据，它的存储位置和map中的键相关，即Twox128(module_prefix) + Twox128(storage_prefix) + hasher(encode(map_key))； 链接映射类型（即linked_map），和map类似，key是Twox128(module_prefix) + Twox128(storage_prefix) + hasher(encode(map_key))；它的head存储在Twox128(module) + Twox128(&amp;quot;HeadOf&amp;quot; + storage_prefix)； 双键映射类型（即double_map），key是twox128(module_prefix) + twox128(storage_prefix) + hasher1(encode(map_key1)) + hasher2(encode(map_key2))。 计算key所用到 Twox128 是一种非加密的哈希算法，计算速度非常快，但去除了一些严格的要求，如不会碰撞、很小的输入改变导致极大的输出改变等，从而无法保证安全性，适用于输入固定且数量有限的场景中。module_prefix通常是模块的实例名称；storage_prefix通常是存储单元的名称；原始的key通过SCALE编码器进行编码，再进行哈希运算，这里的哈希算法是可配置的，如果输入来源不可信如用户输入，则使用Blake2（也是默认的哈希算法），否则可以使用Twox。</description></item><item><title>区块链应用的交易费用设计</title><link>https://kaichaosun.github.io/post/substrate_transaction_weight_and_fees/</link><pubDate>Fri, 21 Feb 2020 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/substrate_transaction_weight_and_fees/</guid><description>[TOC]
 通过本文，你将学到：
 区块链应用为什么存在交易费用 Substrate 交易费用的组成 如何设计更合理的交易费用 为什么存在交易费用 在传统物联网（web 2.0）时代，使用微信、微博、淘宝等互联网应用时，终端用户不需要直接费用，而是由服务提供方利用用户的个人信息、产生的数据、注意力等来变现，典型的方式有
 广告推送； 通过用户数据分析指导商家决策； 甚至直接共享、贩卖用户隐私等。 在使用以上所说的web 2.0服务时，用户数据的所有者是服务提供方。在过去的20年里，虽然我们享受了互联网应用带来的好处，但也时刻“品尝”着隐私泄露、数据主权丢失带来的恶果。
@@ -81,7 +98,11 @@ key value to 7 tea 3 ted 4 ten 12 A 15 i 11 in 5 inn 9 Substrate使用base-16，
 基本费用 即TransactionBaseFee，是每笔交易（特例请参考下面，通过pays_fee设置无付费的交易）都需支付的费用，定义在transaction-payment模块中，在runtime初始化时进行配置，并可以随着runtime的升级进行更新。基本费用的合理设置，可以有效的减少垃圾交易。
 字节费用 在处理区块大小的限制时，Substrate引入了最大区块长度和字节费用，system模块定义了最大区块长度（MaximumBlockLength），transaction-payment模块定义了每字节的费用（TransactionByteFee），总的字节费用为：
 字节费用 = 每字节费用 * 字节数 和基本费用相同的是，每字节费用也是配置在可升级的runtime代码中。字节数的计算是按照交易的结构体通过SCALE编码之后的长度，应用开发者无需过多的关注。
-最大区块长度：5MB 每字节费用：0.0001 ksm 权重费用 在有限的区块生成时间和链上状态的限制下，权重被用来定义交易产生的计算复杂度即所消耗的计算资源，以及占据的链上状态。system模块定义了区块的总权重（MaximumBlockWeight）。为了保证在网络繁忙的情况下，依然能够实现对区块链应用有效合理的管理，Substrate引入了两种不同级别的交易类型，既 Normal 和 Operational。Normal类型的交易是由网络中的普通用户提交，Operational类型的交易是由网络中的管理员或者管理委员会共同触发。区块资源如长度和总权重按照一定比例在这两种类型的交易中进行分配，这一比例称为可用区块比（AvailableBlockRatio）。</description></item><item><title>理解Ethereum智能合约开发</title><link>https://kaichaosun.github.io/post/solidity-basics/</link><pubDate>Thu, 11 Apr 2019 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/solidity-basics/</guid><description>[TOC]
+最大区块长度：5MB 每字节费用：0.0001 ksm 权重费用 在有限的区块生成时间和链上状态的限制下，权重被用来定义交易产生的计算复杂度即所消耗的计算资源，以及占据的链上状态。system模块定义了区块的总权重（MaximumBlockWeight）。为了保证在网络繁忙的情况下，依然能够实现对区块链应用有效合理的管理，Substrate引入了两种不同级别的交易类型，既 Normal 和 Operational。Normal类型的交易是由网络中的普通用户提交，Operational类型的交易是由网络中的管理员或者管理委员会共同触发。区块资源如长度和总权重按照一定比例在这两种类型的交易中进行分配，这一比例称为可用区块比（AvailableBlockRatio）。
+区块的总权重：1,000,000,000 可用区块比：75%，即Normal交易最多只占用75%的区块资源，Operational类型的交易则可以占用100%的区块资源，新的交易如果导致对应资源使用率超过阈值后，会被拒绝。 交易（也称为可调用函数）权重设置的四种方式为：
+第一，缺省，使用权重的默认值10,000，参考代码。
+第二，设置固定权重值和交易级别，SimpleDispatchInfo定义了固定权重值的几种方式，
+FixedNormal，固定权重且为Normal级别的交易 InsecureFreeNormal，零权重且为Normal级别的交易 FixedOperational，固定权重且为Operational级别的交易 如何使用固定权重值，演示代码如下，完整代码请参考example pallet：</description></item><item><title>理解Ethereum智能合约开发</title><link>https://kaichaosun.github.io/post/solidity-basics/</link><pubDate>Thu, 11 Apr 2019 00:00:00 +0000</pubDate><guid>https://kaichaosun.github.io/post/solidity-basics/</guid><description>[TOC]
 背景知识 为什么是分布式账本？ 从第一台计算机的诞生开始，地球的计算能力就一直在按照摩尔定律 (每隔两年计算能力翻倍)所指示的那样，持续地在增长（近年有放缓）。计算早已经不再是一种稀缺的资源，个人计算机的普及乃至泛滥，也说明了这一现象。
 另一方面，我们处在飞速发展的信息社会，各种媒介充斥在生活里的方方面面，每个人在互联网上留下的一切痕迹，统称为数据，也是信息社会最有价值的。如果你看过《西部世界》，你就能够明白数据的力量是有多强大和危险。越来越多的人，意识到这一点，并且不希望自己的数据尤其是私密数据被企业或组织控制。
 这些企业包含但不局限于支付宝、微信等等独角兽企业。分布式账本技术去除了对中心化的服务或组织的依赖，通过提供计算资源，每一个计算单元或者节点（简单的说就是一台计算机）共同维护着一个数据库或者账本，数据库中的数据可以被所有人读，但只有数据的拥有人才能进行转移或者处理，甚至可以进一步通过密码学对数据加密存储，只有持有秘钥的数据拥有人才能读取和处理数据。
@@ -96,4 +117,4 @@ key value to 7 tea 3 ted 4 ten 12 A 15 i 11 in 5 inn 9 Substrate使用base-16，
 越来越多的领域采用DApp的解决方案，例如：
 知识产权保护 金融衍生品交易 去中心化的自治组织 Solidity编程语言 所有上面那些复杂的应用场景，都是用Solidity编写的智能合约来完成的。和大多数高级编程语言类似，Solidity支持面向对象的编程范式，有完善的类型系统，是一种静态编程语言，语法和Javascript很类似。你可以通过交互式编程环境熟悉Solidity的基本用法
 基础数据类型 基于按值传递的特性，通常也叫以下类型为值类型。
-举例 解释 操作 bool true / false !, &amp;amp;&amp;amp;, ||, ==, != int / uint(8~256) 8 默认是256位 比较，位移，算数加减乘除、取模**，位操作 address 0x7fD0030D3D21d17Fb4056DE319faD67A853b3C20 20字节，也即160位二进制码组成，代表以太坊的地址 transfer, call contract contract MyContract {&amp;hellip;} 合约类，是对函数和数据的封装 new bytes(1~32) &amp;ldquo;foo&amp;rdquo; 定长字节数组 bytes &amp;ldquo;bar&amp;rdquo; 变长字节数组 string &amp;ldquo;this is a string&amp;rdquo; UTF-8字符串 枚举类型 例如：</description></item></channel></rss>
+举例 解释 操作 bool true / false !, &amp;amp;&amp;amp;, ||, ==, != int / uint(8~256) 8 默认是256位 比较，位移，算数加减乘除、取模**，位操作 address 0x7fD0030D3D21d17Fb4056DE319faD67A853b3C20 20字节，也即160位二进制码组成，代表以太坊的地址 transfer, call contract contract MyContract { &amp;hellip;} 合约类，是对函数和数据的封装 new bytes(1~32) &amp;ldquo;foo&amp;rdquo; 定长字节数组 bytes &amp;ldquo;bar&amp;rdquo; 变长字节数组 string &amp;ldquo;this is a string&amp;rdquo; UTF-8字符串 枚举类型 例如：</description></item></channel></rss>
