@@ -93,14 +93,20 @@ nav.main-nav {
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: border-color 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease;
   cursor: pointer;
 }
 
+/* No transform on hover: moving the card out from under the pointer
+   caused hover flicker at the edges. */
 .app-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-color: #b9d9f7;
+  background: #f5faff;
+  box-shadow: 0 6px 18px rgba(86, 148, 241, 0.14);
 }
+
+.app-card h3 { transition: color 0.1s ease; }
+.app-card:hover h3 { color: #5694f1; }
 
 .app-icon {
   width: 64px;
@@ -236,4 +242,103 @@ nav.main-nav a.cta:hover {
   nav.main-nav .lang-switch {
     margin-left: 6px;
   }
+}
+
+/* ---- Home: featured sections (Products, Open Source) + Blog label ---- */
+.home-section {
+  margin: 0 16px 48px;
+  line-height: 1.5;
+}
+.home-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.home-section-head h2 {
+  margin: 0;
+  font: 600 13px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #999;
+}
+.home-section-head a {
+  font-size: 14px;
+  color: #5badf0;
+}
+.home-section-head a:hover { color: #2780d6; }
+.home-blog-head {
+  margin: 0 16px 20px;
+}
+.home-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.home-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  text-decoration: none;
+  transition: border-color 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease;
+}
+.home-card:hover {
+  border-color: #b9d9f7;
+  background: #f5faff;
+  box-shadow: 0 4px 14px rgba(86, 148, 241, 0.12);
+}
+.home-card-text strong { transition: color 0.1s ease; }
+.home-card:hover .home-card-text strong { color: #5694f1; }
+.home-card img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.home-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.home-card-text strong {
+  font: 600 16px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #333;
+}
+.home-card-text span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #999;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Home: post rows highlight as a whole, instantly ---- */
+#post-list li {
+  transition: background-color 0.1s ease, box-shadow 0.1s ease;
+}
+#post-list li:hover {
+  background: #f5faff;
+  /* extend the highlight sideways without shifting text alignment */
+  box-shadow: -12px 0 0 #f5faff, 12px 0 0 #f5faff;
+}
+#post-list a,
+#post-list .dates {
+  transition: color 0.1s ease;
+}
+#post-list li:hover a,
+#post-list li:hover .dates {
+  color: #5694f1;
 }
