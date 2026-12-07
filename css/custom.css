@@ -5,7 +5,8 @@ html[lang|="zh"] .profile h2 {
 
 html,
 body {
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   margin: 0;
 }
 
@@ -52,6 +53,7 @@ nav.main-nav {
    text or neighbours) and top-aligned so it rides the upper-right of
    the same line as "Products". */
 .nav-badge {
+  position: relative;
   display: inline-block;
   margin-left: 5px;
   vertical-align: top;
@@ -65,48 +67,99 @@ nav.main-nav {
   background: #2ecc71;
   border-radius: 8px;
   white-space: nowrap;
-  box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6);
-  animation: nav-badge-pulse 1.8s infinite;
+}
+
+/* GPU-composited pulse (transform + opacity) instead of CPU box-shadow repaint */
+.nav-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid rgba(46, 204, 113, 0.7);
+  pointer-events: none;
+  opacity: 0;
+  animation: nav-badge-pulse 1.8s ease-out 3;
 }
 
 @keyframes nav-badge-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6);
+    transform: scale(1);
+    opacity: 0.85;
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(46, 204, 113, 0);
+    transform: scale(1.45, 1.7);
+    opacity: 0;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+    transform: scale(1.45, 1.7);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-badge {
+  .nav-badge::after {
     animation: none;
   }
 }
 
+/* Outer .app-card is the stationary hit-target (no edge flicker);
+   .app-card-inner lifts on the GPU compositor and fades a shadow layer. */
 .app-card {
+  display: flex;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: none;
+}
+
+.app-card-inner {
+  position: relative;
+  flex: 1;
   background: #fff;
   border: 1px solid #eee;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: border-color 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease;
-  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+  will-change: transform;
 }
 
-/* No transform on hover: moving the card out from under the pointer
-   caused hover flicker at the edges. */
-.app-card:hover {
-  border-color: #b9d9f7;
-  background: #f5faff;
-  box-shadow: 0 6px 18px rgba(86, 148, 241, 0.14);
+.app-card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 10px 26px rgba(86, 148, 241, 0.18);
+  opacity: 0;
+  transition: opacity 0.16s cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+  will-change: opacity;
 }
 
-.app-card h3 { transition: color 0.1s ease; }
-.app-card:hover h3 { color: #5694f1; }
+.app-card:hover .app-card-inner {
+  transform: translateY(-3px);
+  border-color: #a8cff5;
+  background: #f8fbff;
+}
+
+.app-card:hover .app-card-inner::after {
+  opacity: 1;
+}
+
+.app-card:active .app-card-inner {
+  transform: translateY(-1px);
+}
+
+.app-card h3 {
+  transition: color 0.14s ease;
+}
+
+.app-card:hover h3 {
+  color: #3f88e8;
+}
 
 .app-icon {
   width: 64px;
@@ -281,23 +334,50 @@ nav.main-nav a.cta:hover {
 }
 .home-card {
   display: flex;
+  text-decoration: none;
+  color: #333;
+  cursor: pointer;
+  transition: none;
+}
+.home-card-inner {
+  position: relative;
+  flex: 1;
+  display: flex;
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  border: 1px solid #eee;
+  border: 1px solid #eaecef;
   border-radius: 12px;
   background: #fff;
-  color: #333;
-  text-decoration: none;
-  transition: border-color 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease;
+  min-width: 0;
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+  will-change: transform;
 }
-.home-card:hover {
-  border-color: #b9d9f7;
-  background: #f5faff;
-  box-shadow: 0 4px 14px rgba(86, 148, 241, 0.12);
+.home-card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 8px 20px rgba(86, 148, 241, 0.16);
+  opacity: 0;
+  transition: opacity 0.16s cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+  will-change: opacity;
 }
-.home-card-text strong { transition: color 0.1s ease; }
-.home-card:hover .home-card-text strong { color: #5694f1; }
+.home-card:hover .home-card-inner {
+  transform: translateY(-2px);
+  border-color: #a8cff5;
+  background: #f8fbff;
+}
+.home-card:hover .home-card-inner::after {
+  opacity: 1;
+}
+.home-card:active .home-card-inner {
+  transform: translateY(0);
+}
 .home-card img {
   flex: none;
   width: 40px;
@@ -314,6 +394,10 @@ nav.main-nav a.cta:hover {
 .home-card-text strong {
   font: 600 16px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: #333;
+  transition: color 0.14s ease;
+}
+.home-card:hover .home-card-text strong {
+  color: #3f88e8;
 }
 .home-card-text span {
   font-size: 13px;
@@ -325,20 +409,81 @@ nav.main-nav a.cta:hover {
   overflow: hidden;
 }
 
-/* ---- Home: post rows highlight as a whole, instantly ---- */
-#post-list li {
-  transition: background-color 0.1s ease, box-shadow 0.1s ease;
+/* ---- Home / Archive: full-row clickable post items with crisp hover ---- */
+#post-list:not(.readmore) li {
+  padding: 0;
+  margin: 0;
 }
-#post-list li:hover {
-  background: #f5faff;
-  /* extend the highlight sideways without shifting text alignment */
-  box-shadow: -12px 0 0 #f5faff, 12px 0 0 #f5faff;
+#post-list:not(.readmore) a.post-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 12px;
+  margin: 2px -12px;
+  border-radius: 10px;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.14s ease;
 }
-#post-list a,
-#post-list .dates {
+#post-list:not(.readmore) a.post-row:hover {
+  background-color: #f3f8ff;
+}
+#post-list:not(.readmore) .post-row-main {
+  min-width: 0;
+  flex: 1;
+}
+#post-list:not(.readmore) .post-row-title {
+  display: block;
+  font: 700 19px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #333;
+  transition: color 0.14s ease, transform 0.16s cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform;
+}
+#post-list:not(.readmore) a.post-row:hover .post-row-title {
+  color: #3f88e8;
+  transform: translateX(3px);
+}
+#post-list:not(.readmore) .post-row-desc {
+  display: block;
+  font: 400 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #999;
+  margin-top: 4px;
+}
+#post-list:not(.readmore) .dates {
+  float: none;
+  flex: none;
+  top: 0;
+  font: 300 16px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #bbb;
+  transition: color 0.14s ease;
+}
+#post-list:not(.readmore) a.post-row:hover .dates {
+  color: #5694f1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card-inner,
+  .app-card-inner::after,
+  .home-card-inner,
+  .home-card-inner::after,
+  #post-list:not(.readmore) .post-row-title {
+    transition: none;
+  }
+}
+
+/* ---- Footer social icons (inline SVG) ---- */
+a.symbol {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
   transition: color 0.1s ease;
 }
-#post-list li:hover a,
-#post-list li:hover .dates {
+a.symbol svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+a.symbol:hover {
   color: #5694f1;
 }
